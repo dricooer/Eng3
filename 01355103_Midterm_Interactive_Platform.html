@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01355103 English for Job Opportunities - Interactive Mock Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --primary-light: #e0f2fe;
+    --secondary: #0f172a;
+    --accent: #38bdf8;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Prompt', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+    color: white;
+    padding: 16px 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand h1 { font-size: 1.25rem; font-weight: 700; color: #ffffff; }
+  .brand p { font-size: 0.85rem; color: #bae6fd; }
+
+  /* Controls */
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .set-select {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+  }
+  .set-select option {
+    background: #0f172a;
+    color: white;
+  }
+  .timer-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Main Container */
+  .main-layout {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 20px;
+    flex: 1;
+    width: 100%;
+  }
+  @media (max-width: 860px) {
+    .main-layout { grid-template-columns: 1fr; }
+  }
+
+  /* Question Card */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .part-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .pill-vocab { background: #e0f2fe; color: #0284c7; }
+  .pill-grammar { background: #fef3c7; color: #d97706; }
+  .pill-convo { background: #f3e8ff; color: #9333ea; }
+  .pill-reading { background: #dcfce7; color: #16a34a; }
+
+  .passage-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .passage-box h4 {
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+
+  .question-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    color: #0f172a;
+  }
+
+  /* Options */
+  .options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .option-btn:hover {
+    border-color: var(--primary);
+    background: #f0f9ff;
+  }
+  .option-btn.selected {
+    border-color: var(--primary);
+    background: #e0f2fe;
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+  .option-btn.correct {
+    border-color: var(--success);
+    background: #dcfce7;
+    color: #15803d;
+    font-weight: 600;
+  }
+  .option-btn.incorrect {
+    border-color: var(--danger);
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .option-btn.selected .opt-letter {
+    background: var(--primary);
+    color: white;
+  }
+  .option-btn.correct .opt-letter {
+    background: var(--success);
+    color: white;
+  }
+  .option-btn.incorrect .opt-letter {
+    background: var(--danger);
+    color: white;
+  }
+
+  /* Feedback box */
+  .feedback-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback-box.correct {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    display: block;
+  }
+  .feedback-box.incorrect {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    display: block;
+  }
+
+  /* Nav Buttons */
+  .action-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    gap: 12px;
+  }
+  .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .btn-outline:hover {
+    background: #f1f5f9;
+    color: var(--text);
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+  .btn-submit {
+    background: var(--success);
+    color: white;
+  }
+  .btn-submit:hover {
+    background: #15803d;
+  }
+
+  /* Sidebar Grid */
+  .sidebar {
+    position: sticky;
+    top: 86px;
+    height: fit-content;
+  }
+  .stat-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .stat-title { font-weight: 700; font-size: 0.95rem; }
+  .stat-progress { font-size: 0.85rem; color: var(--text-muted); }
+
+  .progress-bar-bg {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .grid-num-btn {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .grid-num-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .grid-num-btn.active {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+    font-weight: 700;
+  }
+  .grid-num-btn.answered {
+    background: #e2e8f0;
+    color: #1e293b;
+    border-color: #cbd5e1;
+  }
+  .grid-num-btn.is-correct {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+  }
+  .grid-num-btn.is-incorrect {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+  }
+
+  /* Score Modal */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-card {
+    background: white;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 100%;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+  .modal-score {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 12px 0 6px 0;
+  }
+  .modal-breakdown {
+    text-align: left;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  .modal-breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="brand">
+      <h1>01355103 English for Job Opportunities</h1>
+      <p>Interactive Midterm Examination Platform (5 Sets × 90 Questions)</p>
+    </div>
+    <div class="header-controls">
+      <select id="setSelect" class="set-select" onchange="changeExamSet(this.value)">
+        <option value="0">ชุดที่ 1 (Mock Exam Set 1)</option>
+        <option value="1">ชุดที่ 2 (Mock Exam Set 2)</option>
+        <option value="2">ชุดที่ 3 (Mock Exam Set 3)</option>
+        <option value="3">ชุดที่ 4 (Mock Exam Set 4)</option>
+        <option value="4">ชุดที่ 5 (Mock Exam Set 5)</option>
+      </select>
+      <div class="timer-badge">⏱️ <span id="timerDisplay">90:00</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="main-layout">
+  <!-- Question Content Area -->
+  <section>
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span id="partBadge" class="part-pill pill-vocab">Part 1: Vocabulary</span>
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Question <span id="currentQNum">1</span> / 90</span>
+      </div>
+
+      <!-- Optional Passage Area -->
+      <div id="passageContainer" style="display: none;"></div>
+
+      <!-- Question Text -->
+      <h3 id="questionText" class="question-title">Loading Question...</h3>
+
+      <!-- Options -->
+      <div id="optionsList" class="options-container"></div>
+
+      <!-- Feedback / Explanation -->
+      <div id="feedbackBox" class="feedback-box"></div>
+
+      <!-- Bottom Action Nav -->
+      <div class="action-nav">
+        <button id="prevBtn" class="btn btn-outline" onclick="navigateQuestion(-1)">← ข้อก่อนหน้า</button>
+        <div style="display: flex; gap: 8px;">
+          <button id="checkAnswerBtn" class="btn btn-outline" onclick="toggleImmediateCheck()">เฉลยทันที</button>
+          <button id="nextBtn" class="btn btn-primary" onclick="navigateQuestion(1)">ข้อถัดไป →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right Sidebar Grid -->
+  <aside class="sidebar">
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-title">ความคืบหน้า</span>
+        <span id="progressText" class="stat-progress">0/90 ทำแล้ว</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progressBar" class="progress-bar-fill"></div>
+      </div>
+
+      <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.8rem; font-weight: 600; color: #64748b;">รายการข้อสอบ</span>
+        <button class="btn btn-submit" style="padding: 4px 10px; font-size: 0.75rem;" onclick="submitExam()">ส่งข้อสอบ</button>
+      </div>
+
+      <div id="numberGrid" class="grid-container"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- Result Modal -->
+<div id="scoreModal" class="modal-overlay">
+  <div class="modal-card">
+    <h2 style="color: #0f172a;">สรุปผลการสอบ</h2>
+    <div id="modalScoreText" class="modal-score">0 / 90</div>
+    <p id="modalPercent" style="color: var(--text-muted); font-weight: 600; margin-bottom: 12px;">0%</p>
+    
+    <div class="modal-breakdown">
+      <div class="modal-breakdown-row">
+        <span>Part 1: Vocabulary (30 ข้อ):</span>
+        <strong id="scoreVocab">0/30</strong>
+      </div>
+      <div class="modal-breakdown-row">
+        <span>Part 2: Grammar (30 ข้อ):</span>
+        <strong id="scoreGrammar">0/30</strong>
+      </div>
+      <div class="modal-breakdown-row">
+        <span>Part 3: Conversation & Expressions (15 ข้อ):</span>
+        <strong id="scoreConvo">0/15</strong>
+      </div>
+      <div class="modal-breakdown-row">
+        <span>Part 4: Reading Comprehension (15 ข้อ):</span>
+        <strong id="scoreReading">0/15</strong>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; justify-content: center;">
+      <button class="btn btn-outline" onclick="closeModalAndReview()">ดูข้อสอบและเฉลยละเอียด</button>
+      <button class="btn btn-primary" onclick="restartCurrentExam()">ทำชุดนี้ใหม่อีกรอบ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Mock Exam Data Base (90 items per set, 5 sets total)
+const seenPassage1HTML = `
+<div class="passage-box">
+  <h4>SEEN PASSAGE 1: Job Advertisements (A. IT Recruitment Officer)</h4>
+  <p>We are looking for recent graduates who would like to work with some of the most important companies in the digital industry. This post is based in Dubai. Once you have received training on our computer system, you will be responsible for:
+  <ul style="margin-left: 18px; margin-top: 4px;">
+    <li>liaising with recruiters to create job descriptions</li>
+    <li>advertising jobs</li>
+    <li>sourcing possible candidates</li>
+    <li>updating the database</li>
+  </ul>
+  We are looking for someone with passion, drive, and commitment. Recruitment Officers must be able to work under pressure and be self-motivated and people focused. These qualities will help you progress within the company. Recruitment Officers who are willing to learn can train to become Account Managers and Account Directors.<br>
+  - Competitive basic salary plus commission.</p>
+</div>`;
+
+const seenPassage2HTML = `
+<div class="passage-box">
+  <h4>SEEN PASSAGE 2: A Covering Email (Susan Nelson)</h4>
+  <p><strong>To:</strong> recruitment@new-company.com<br>
+  <strong>Subject:</strong> Digital Marketing Executive application<br><br>
+  Dear Ms. Jones,<br>
+  I am writing in response to your advertisement for a Digital Marketing Executive. My name is Susan Nelson and I'm a Social Media Marketing Assistant. I have had this job for the past two years and I believe I am the person you need for your new role.<br><br>
+  The bulk of my work involves designing and implementing online marketing campaigns across a range of channels. I am very comfortable using analytics to assess campaign success and drive future initiatives. I work with a range of social media platforms and tools for digital marketing.<br><br>
+  I have always worked in the retail industry and am familiar with the seasonal nature of business such as yours and have the skills to push your business forward through creativity and innovation. I would very much like the opportunity to both bring my experience and enthusiasm to this role while continuing to develop professionally and personally.<br><br>
+  Following initial research into your company I very much feel we would be a good fit for each other, and I would welcome the opportunity to discuss this position with you in person.<br>
+  Please find attached my CV. I look forward to hearing from you.<br><br>
+  Yours sincerely,<br>Susan Nelson</p>
+</div>`;
+
+const unseenPassages = [
+  {
+    title: "Unseen Reading: Artificial Intelligence in Modern Recruitment",
+    text: "The integration of Artificial Intelligence (AI) and Applicant Tracking Systems (ATS) has revolutionized corporate hiring. Modern recruitment platforms utilize natural language processing algorithms to parse resumes, scanning for precise industry keywords, relevant qualifications, and quantifiable achievements. Candidates who tailor their resumes to match specific job descriptions experience significantly higher interview callback rates. However, career experts emphasize that while algorithms screen initial applications, human hiring managers still prioritize interpersonal communication, emotional intelligence, and cultural alignment during final selection rounds."
+  },
+  {
+    title: "Unseen Reading: The Importance of Transferable Skills in Engineering & Tech",
+    text: "In modern technological careers, technical expertise alone does not guarantee long-term career growth. Employers increasingly place a premium on transferable skills—core competencies that can be applied across different technical domains and organizational structures. Crucial transferable skills include structured problem solving, cross-functional project collaboration, written technical communication, and adaptability to emerging software environments. Engineers who deliberately cultivate both deep technical domain knowledge and broad interpersonal competencies position themselves for rapid promotion into management and leadership tracks."
+  },
+  {
+    title: "Unseen Reading: Effective Follow-Up Strategies After Job Interviews",
+    text: "The hiring process does not conclude the moment an interview ends. Professional career strategists recommend sending a tailored thank-you note via email within 24 hours of the meeting. An exemplary follow-up email should thank the interview panel for their valuable time, reaffirm genuine interest in the role, and briefly reference a specific discussion topic from the interview to reinforce alignment. If an employer establishes a specific decision timeline (e.g., two weeks) and fails to provide an update, a polite status inquiry after that deadline demonstrates proactive enthusiasm without appearing overly aggressive."
+  },
+  {
+    title: "Unseen Reading: Developing a Strategic Online Professional Presence",
+    text: "In the digital employment era, personal branding plays a decisive role in career opportunities. Professional platforms like LinkedIn act as dynamic, interactive resumes accessible to recruiters worldwide. An optimized profile should feature an updated professional portrait, an engaging headline highlighting primary strengths, and detailed project portfolios showcasing concrete results. Active participation—such as sharing insightful industry analysis, celebrating team milestones, and networking with alumni—substantially boosts profile visibility and attracts unadvertised job offers from executive headhunters."
+  },
+  {
+    title: "Unseen Reading: Navigating Job Fairs and Campus Recruitment",
+    text: "Campus job fairs represent one of the most productive avenues for university undergraduates to transition into full-time employment. Representatives from multinational corporations and local industry leaders attend university recruitment expos specifically to identify high-potential emerging talent. To maximize success, students should prepare tailored copies of their resumes, research attending organizations in advance, and dress in polished business attire. Approaching company booths with confidence, delivering an impactful 30-second elevator pitch, and collecting recruiter contact details ensures lasting positive impressions."
+  }
+];
+
+// Generate Full Question Bank
+function generateSet(setIdx) {
+  const qList = [];
+  
+  // Part 1: Vocab (1-30)
+  const vocabPool = [
+    ["A professional whose job is to examine financial records to ensure accuracy and regulatory compliance is an __________.", ["auditor", "analyst", "inspector", "architect"], 0, "Auditor คือ ผู้ตรวจสอบบัญชี ทำหน้าที่ตรวจสอบความถูกต้องของบันทึกทางการเงิน"],
+    ["A specialist who analyzes business data and numerical information to support executive decision-making is a(n) __________.", ["data analyst", "recruiter", "electrician", "mechanic"], 0, "Data Analyst คือ นักวิเคราะห์ข้อมูล ทำหน้าที่วิเคราะห์ตัวเลขและข้อมูลเพื่อสนับสนุนการตัดสินใจ"],
+    ["A professional who gives expert advice to organizations to help them optimize performance is a __________.", ["consultant", "broker", "technician", "candidate"], 0, "Consultant คือ ที่ปรึกษา ให้คำแนะนำเชิงวิชาชีพแก่องค์กร"],
+    ["A specialist who installs, maintains, and repairs technical equipment and systems is a __________.", ["technician", "planner", "housekeeper", "auditor"], 0, "Technician คือ ช่างเทคนิค มีหน้าที่ติดตั้ง บำรุงรักษา และซ่อมแซมอุปกรณ์"],
+    ["An official who checks products, construction, or operational processes to maintain quality standards is an __________.", ["inspector", "accountant", "educator", "intern"], 0, "Inspector คือ ผู้ตรวจสอบมาตรฐานคุณภาพของผลิตภัณฑ์และกระบวนการ"],
+    ["A professional whose primary responsibility is to find, screen, and hire qualified candidates is a __________.", ["recruiter", "broker", "auditor", "mechanic"], 0, "Recruiter คือ ผู้สรรหาและว่าจ้างบุคลากร"],
+    ["A job that pays a very high salary and generates large profits is described as __________.", ["lucrative", "manual", "tedious", "repetitive"], 0, "Lucrative หมายถึง งานที่ทำรายได้สูงมาก หรือให้ผลกำไรดี"],
+    ["Work that involves doing repetitive, uninteresting tasks for prolonged periods is considered __________.", ["tedious", "rewarding", "flextime", "skilled"], 0, "Tedious หมายถึง น่าเบื่อ ซ้ำซากจำเจ"],
+    ["A job that gives a deep sense of personal achievement and social contribution is __________.", ["rewarding", "manual", "unskilled", "temporary"], 0, "Rewarding หมายถึง งานที่ให้ความรู้สึกคุ้มค่าและพึงพอใจ"],
+    ["What is the exact opposite of 'permanent' in employment contract terms?", ["temporary", "lucrative", "skilled", "fixed"], 0, "Permanent (งานประจำ/ถาวร) ตรงข้ามกับ Temporary (งานชั่วคราว)"],
+    ["What is the exact opposite of 'skilled' work?", ["unskilled", "manual", "off work", "fired"], 0, "Skilled (งานที่ต้องใช้ทักษะ) ตรงข้ามกับ Unskilled (งานที่ไม่ต้องอาศัยทักษะเฉพาะ)"],
+    ["What is the opposite of 'day shift'?", ["night shift", "flextime", "overtime", "part-time"], 0, "Day shift (กะกลางวัน) ตรงข้ามกับ Night shift (กะกลางคืน)"],
+    ["An arrangement where an employee receives extra payment for hours worked beyond standard hours is __________.", ["paid overtime", "flextime", "part-time", "temporary job"], 0, "Paid overtime (OT) คือ การทำงานล่วงเวลาที่ได้รับค่าจ้างพิเศษ"],
+    ["A standard work schedule operating from 9:00 AM to 5:00 PM with fixed hours is a __________.", ["nine-to-five job", "shift work", "flextime", "contract work"], 0, "Nine-to-five job คืองานที่มีชั่วโมงทำงานคงที่ 9 โมงเช้าถึง 5 โมงเย็น"],
+    ["Connecting with industry professionals and alumni to expand career opportunities is called __________.", ["networking", "resigning", "auditing", "inspecting"], 0, "Networking คือ การสร้างเครือข่ายสัมพันธ์ทางวิชาชีพเพื่อเปิดโอกาสการทำงาน"],
+    ["In a resume, the heading that describes your career aim and targeted role is the __________.", ["Job Objective", "References", "Personal Details", "Awards"], 0, "Job Objective คือ ส่วนระบุเป้าหมายการทำงานหรือตำแหน่งที่ต้องการสมัคร"],
+    ["People listed on a job application who can provide positive recommendations regarding your capabilities are __________.", ["referees", "applicants", "competitors", "clients"], 0, "Referees หรือ References คือ บุคคลอ้างอิงที่สามารถรับรองความสามารถได้"],
+    ["In a job application form, the symbol 'N/A' indicates that a specific question is __________.", ["Not Applicable", "Not Available", "Newly Approved", "Non-Accountable"], 0, "N/A ย่อมาจาก Not Applicable (ไม่เกี่ยวข้องกับผู้สมัคร)"],
+    ["The formal letter attached to your resume that highlights your motivation and fit for a specific role is a __________.", ["cover letter", "diploma", "timesheet", "reference list"], 0, "Cover Letter คือ จดหมายนำส่ง/จดหมายสมัครงานเพื่อแนะนำตัวเอง"],
+    ["The line 'Dear Mr. Davies,' at the beginning of a formal cover letter is known as the __________.", ["salutation", "inside address", "complimentary closing", "enclosure"], 0, "Salutation คือ คำขึ้นต้นจดหมาย เช่น Dear Ms. ..."],
+    ["The notation 'Enclosure: Resume' at the bottom of a formal letter indicates __________.", ["an accompanying document is included", "the letter is private", "the applicant has resigned", "the salary is fixed"], 0, "Enclosure หมายถึง เอกสารที่แนบมาด้วย"],
+    ["A document that summarizes an individual's education, work history, and skills is a __________.", ["resume / CV", "contract", "purchase order", "invoice"], 0, "Resume / CV คือ เอกสารประวัติย่อสรุปข้อมูลการศึกษาและประสบการณ์"],
+    ["Which of the following is categorized as a Personal Quality rather than a skill?", ["Industrious and punctual", "Computer literacy", "Master's degree", "Driving license"], 0, "Industrious (ขยัน) และ Punctual (ตรงต่อเวลา) เป็น Personal Qualities (คุณลักษณะส่วนตัว)"],
+    ["Which of the following represents an Educational Qualification?", ["Bachelor's degree", "Good negotiator", "Ambitious", "Internship"], 0, "Bachelor's degree (ปริญญาตรี) เป็นคุณวุฒิทางการศึกษา"],
+    ["An employee who is willing to adapt easily to changing schedules and new job duties is __________.", ["flexible", "rigid", "tedious", "repetitive"], 0, "Flexible หมายถึง ยืดหยุ่น ปรับตัวได้ดี"],
+    ["In business terminology, additional job perks such as gym memberships and health insurance are called __________.", ["fringe benefits / perks", "salary deductions", "tax penalties", "overtime fees"], 0, "Perks / Benefits คือ สิทธิประโยชน์และสวัสดิการเสริมนอกเหนือจากเงินเดือน"],
+    ["A formal phrase replacing informal 'Feel free to contact me' is __________.", ["Do not hesitate to contact me", "Hit me up anytime", "Call me whenever", "Drop by soon"], 0, "Do not hesitate to... เป็นรูปประโยคแบบ Formal"],
+    ["A formal phrase replacing informal 'Best wishes' in a formal closing is __________.", ["Yours sincerely / Sincerely", "Cheers", "See ya", "Later"], 0, "Yours sincerely / Sincerely คือ คำลงท้ายจดหมายแบบทางการ"],
+    ["A person who buys and sells financial assets or insurance policies on behalf of clients is a(n) __________.", ["broker", "inspector", "technician", "planner"], 0, "Broker คือ นายหน้าหรือตัวแทนซื้อขายหลักทรัพย์/ประกัน"],
+    ["When an employer dismisses a worker from employment due to poor conduct, the worker __________.", ["gets fired", "resigns", "takes flextime", "gets promoted"], 0, "Get fired คือ ถูกเลิกจ้าง/ถูกไล่ออก"]
+  ];
+
+  vocabPool.forEach((item, i) => {
+    qList.push({
+      num: i + 1,
+      part: "Part 1: Vocabulary",
+      pillClass: "pill-vocab",
+      passage: null,
+      question: item[0],
+      options: item[1],
+      correct: item[2],
+      explanation: item[3]
+    });
+  });
+
+  // Part 2: Grammar (31-60)
+  const grammarPool = [
+    ["Applicants must demonstrate a fluent command __________ the English language.", ["of", "in", "with", "at"], 0, "สำนวน 'command of a language' แปลว่า ความเชี่ยวชาญ/ทักษะการใช้ภาษา"],
+    ["She graduated with a Bachelor's degree __________ Electrical Engineering.", ["in", "at", "for", "on"], 0, "ใช้วลี 'Bachelor's degree IN [สาขาวิชา]'"],
+    ["The starting pay rate is fixed __________ $18 per hour.", ["at", "in", "to", "with"], 0, "ใช้อัตราค่าจ้าง 'pay rate AT [จำนวนเงิน]'"],
+    ["He is submitting an application __________ the software engineering position.", ["for", "to", "with", "at"], 0, "สำนวน 'apply FOR / application FOR a position'"],
+    ["Mr. Somchai has been working __________ the marketing department for five years.", ["in", "on", "at", "by"], 0, "ทำงานในแผนกใช้ 'work IN the department'"],
+    ["Currently, Ms. Sarah is employed __________ a senior project coordinator.", ["as", "for", "like", "with"], 0, "ทำงานในตำแหน่งใช้ 'employed AS + ตำแหน่ง'"],
+    ["The candidate has 4+ years of relevant experience __________ strategic planning.", ["in", "at", "to", "by"], 0, "มีประสบการณ์ในด้านใช้ 'experience IN'"],
+    ["Employees are expected to execute all duties as assigned __________ their direct manager.", ["by", "with", "from", "at"], 0, "Passive voice: assigned BY [ผู้มอบหมาย]"],
+    ["Effective __________ (lead) is critical when managing large corporate teams.", ["leadership", "leader", "leading", "leadable"], 0, "ต้องการคำนามนามธรรม (Noun): Leadership (ความเป็นผู้นำ)"],
+    ["The company conducts annual surveys to evaluate employee __________ (satisfy).", ["satisfaction", "satisfying", "satisfied", "satisfactorily"], 0, "ต้องการคำนามหลัง Noun Modifier: employee satisfaction (ความพึงพอใจ)"],
+    ["Attending university job fairs is an __________ (effect) method for networking.", ["effective", "effectively", "effect", "effectiveness"], 0, "ต้องการ Adjective นำหน้า Noun 'method': effective"],
+    ["During the economic recession, many factory workers became __________ (employ).", ["unemployed", "employment", "employer", "employee"], 0, "became + Adj: unemployed (ตกงาน/ว่างงาน)"],
+    ["Engineers require immense __________ (create) to design innovative systems.", ["creativity", "creator", "creative", "creatively"], 0, "ต้องการคำนามหลัง Adj 'immense': creativity"],
+    ["Clear __________ (communicate) skills are vital when dealing with overseas clients.", ["communication", "communicator", "communicative", "communicating"], 0, "Compound Noun: communication skills (ทักษะการสื่อสาร)"],
+    ["When describing previous finished achievements in a resume, use the __________.", ["Past Simple (V2)", "Present Simple", "Present Continuous", "Future Simple"], 0, "ผลงานหรือหน้าที่ในอดีตที่สิ้นสุดแล้ว ใช้ Past Simple (V2)"],
+    ["During my internship at SCG last year, I __________ (develop) an automated tracking database.", ["developed", "develop", "am developing", "have developed"], 0, "มีบอกเวลาชัดเจนในอดีต 'last year' ใช้ V2: developed"],
+    ["In my current position as Logistics Officer (2024–Present), I __________ (monitor) shipments daily.", ["monitor", "monitored", "was monitoring", "had monitored"], 0, "งานปัจจุบันที่ทำเป็นประจำใช้ Present Simple (V1): monitor"],
+    ["I __________ (write) this cover letter to express my strong enthusiasm for the engineering post.", ["am writing", "wrote", "have been written", "write"], 0, "การส่ง/เขียนจดหมายสมัครงานขณะนี้ ใช้ Present Continuous: am writing"],
+    ["Over the past four years, I __________ (acquire) extensive expertise in power systems.", ["have acquired", "acquire", "acquired", "was acquiring"], 0, "ประสบการณ์สะสมต่อเนื่องตั้งแต่อดีตถึงปัจจุบัน ใช้ Present Perfect: have acquired"],
+    ["In 2022, she __________ (receive) the Outstanding Academic Achievement Award.", ["received", "receives", "is receiving", "has received"], 0, "เวลาในอดีตระบุชัดเจน 'In 2022' ใช้ Past Simple (V2): received"],
+    ["Right now, our engineering division __________ (collaborate) on a smart grid initiative.", ["is collaborating", "collaborated", "collaborates", "has collaborated"], 0, "มีคำบอกเวลา 'Right now' ใช้ Present Continuous: is collaborating"],
+    ["He __________ (work) for this multinational company since January 2021.", ["has worked", "works", "worked", "is working"], 0, "มี 'since + จุดเวลาในอดีต' ใช้ Present Perfect: has worked"],
+    ["In the phrase 'an analytical mindset', the underlined word functions as a(n) __________.", ["Adjective", "Compound Noun", "Adverb", "Gerund"], 0, "analytical วางหน้า Noun ทำหน้าที่เป็น Adjective"],
+    ["In the phrase 'our new sales representative', the underlined term is a(n) __________.", ["Compound Noun", "Adjective", "Adverb", "Preposition"], 0, "sales representative คือ Noun + Noun = Compound Noun"],
+    ["In the sentence 'She presents technical data confidently,' the underlined word is a(n) __________.", ["Adverb", "Adjective", "Compound Noun", "Infinitive"], 0, "confidently ขยายกริยา presents ทำหน้าที่เป็น Adverb"],
+    ["She is a highly __________ (skill) engineer who specializes in high-voltage grids.", ["skilled", "skillful", "skilling", "skills"], 0, "ต้องการ Adjective ขยาย Noun: skilled engineer (วิศวกรผู้ชำนาญการ)"],
+    ["Our team can __________ (fluent) communicate with overseas partners in English.", ["fluently", "fluent", "fluency", "fluid"], 0, "ต้องการ Adverb ขยายกริยา communicate: fluently"],
+    ["Based on his stellar performance, the executive board __________ (promote) him next month.", ["is going to promote", "was promoting", "promoted", "has promoted"], 0, "มีหลักฐานปัจจุบันและแผนงานชัดเจน ใช้ 'is going to promote'"],
+    ["If I secure this position, I __________ (contribute) dedicated effort to achieve your targets.", ["will contribute", "contributed", "have contributed", "was contributing"], 0, "First Conditional (If + V1, will + V.inf): will contribute"],
+    ["An electrical engineer __________ (can / analyze) power system anomalies using software.", ["can analyze", "can analyzing", "can to analyze", "can analyzed"], 0, "Modal verb 'can' ตามด้วย Verb infinitive: can analyze"]
+  ];
+
+  grammarPool.forEach((item, i) => {
+    qList.push({
+      num: i + 31,
+      part: "Part 2: Grammar",
+      pillClass: "pill-grammar",
+      passage: null,
+      question: item[0],
+      options: item[1],
+      correct: item[2],
+      explanation: item[3]
+    });
+  });
+
+  // Part 3: Conversation & Expressions (61-75)
+  const convoPool = [
+    ["Interviewer: 'Why did you select Kasetsart University for your bachelor's degree?'
+Applicant: '__________'", ["Because it is recognized as a premier university with renowned faculty and robust curricula.", "Because my parents made all my academic decisions for me.", "Because it was the only institution close to my house.", "I did not really have any specific reason."], 0, "ตอบอย่างมืออาชีพโดยเน้นชื่อเสียง คณาจารย์ผู้เชี่ยวชาญ และหลักสูตรที่เข้มแข็ง"],
+    ["Interviewer: 'What is your greatest personal strength?'
+Applicant: '__________'", ["I possess strong analytical problem-solving skills and maintain exceptional attention to detail under tight schedules.", "I know everything and never make any errors at work.", "I only do tasks that are extremely easy and quick.", "I prefer leaving early whenever the office gets busy."], 0, "ระบุจุดแข็งที่เป็นรูปธรรม เช่น ทักษะการวิเคราะห์และความละเอียดรอบคอบ"],
+    ["Interviewer: 'How do you handle unexpected setbacks during a project?'
+Applicant: '__________'", ["I stay calm, assess the root cause, and collaborate proactively with the team to implement practical solutions.", "I immediately blame other team members to protect myself.", "I abandon the project and wait for someone else to fix it.", "I complain publicly on social media."], 0, "แสดงทัศนคติเชิงบวก การควบคุมอารมณ์ และการร่วมมือแก้ไขปัญหา"],
+    ["Interviewer: 'Why are you interested in working for our organization?'
+Applicant: '__________'", ["Your pioneering leadership in sustainable technology aligns perfectly with my professional background and values.", "I just want any available job that pays high wages immediately.", "My friends told me to apply so I thought why not.", "I know very little about your business operations."], 0, "แสดงว่าทำการบ้านศึกษาบริษัทมาเป็นอย่างดีและมีเป้าหมายสอดคล้องกัน"],
+    ["Interviewer: 'Where do you see yourself developing professionally in five years?'
+Applicant: '__________'", ["I envision mastering advanced system engineering and progressing into a project management capacity.", "I will probably leave the industry completely to pursue casual hobbies.", "I plan on doing the exact same entry-level tasks without learning new skills.", "I have no professional aspirations or future goals."], 0, "แสดงวิสัยทัศน์ ความมุ่งมั่น และความปรารถนาที่จะเติบโตไปพร้อมกับองค์กร"],
+    ["Which of the following is the most professional response when asked about previous employer relations?", ["'I enjoyed collaborating with my former colleagues and learned valuable technical skills that prepared me for this role.'", "'My previous manager was terrible and the company had terrible management.'", "'I disliked all my coworkers and never spoke to any of them.'", "'The entire firm was totally incompetent.'"], 0, "กฎสำคัญ: ห้ามพูดถึงที่ทำงานเก่าหรือเจ้านายเก่าในแง่ลบเด็ดขาด"],
+    ["How should an applicant professionally ask for clarification if an interviewer's question was unclear?", ["'Could you please clarify or provide additional context on that question?'", "'What did you just say? That makes zero sense.'", "'Repeat yourself, I wasn't paying attention.'", "'Skip that question, I don't want to answer.'"], 0, "ใช้คำพูดสุภาพขอคำอธิบายเพิ่มเติม เช่น 'Could you please clarify...'"],
+    ["What is the proper etiquette regarding mobile devices during an in-person job interview?", ["Turn the phone completely off or switch to silent mode and keep it out of sight.", "Place the device directly on the interview table and check incoming messages.", "Answer phone calls immediately if friends or family call.", "Wear wireless earbuds throughout the conversation."], 0, "ปิดเครื่องหรือปิดเสียงและเก็บให้พ้นสายตาตลอดการสัมภาษณ์"],
+    ["According to official job interview guidelines, how early should candidates arrive at the venue?", ["Approximately 15 minutes prior to the scheduled interview time.", "Exactly when the interview begins to the exact second.", "Two hours before the building opens in the morning.", "Ten minutes late to show that you are very busy."], 0, "ควรไปถึงก่อนเวลานัดประมาณ 15 นาที เพื่อเตรียมตัวและสังเกตบรรยากาศ"],
+    ["Which of the following attire choices is considered a major 'DON'T' for a job interview?", ["Wearing graphic tees, distressed jeans, and casual sandals.", "Wearing a pressed business suit with a neutral blouse or shirt.", "Wearing polished, professional closed-toe shoes.", "Wearing conservative colors such as navy blue or dark grey."], 0, "ข้อห้าม (Don't): การสวมเสื้อยืดสกรีนลาย กางเกงยีนส์ขาด หรือรองเท้าแตะ"],
+    ["Applicant: 'I would welcome the opportunity to discuss my qualifications in an interview.' This sentence is best placed in which section of a cover letter?", ["The closing paragraph / call to action", "The sender's address block", "The subject line header", "The date notation"], 0, "ประโยคเชิญชวนนัดสัมภาษณ์จัดอยู่ในย่อหน้าปิดท้าย (Closing / Call to Action)"],
+    ["Colleague A: 'I'm nervous about my upcoming engineering interview.'
+Colleague B: '__________'", ["Review the company's latest projects, practice your core answers, and arrive 15 minutes early with confidence!", "Don't bother preparing; they will probably hire someone else anyway.", "Wear casual sportswear so you feel relaxed during the talk.", "Make sure to bring your parents into the interview room."], 0, "ให้คำแนะนำที่ถูกต้องในการเตรียมความพร้อม"],
+    ["Which formal expression should replace informal 'I won't be able to attend the meeting'?", ["I will be unable to attend the scheduled meeting.", "I can't make it, sorry dude.", "No way I'm coming today.", "Forget about seeing me there."], 0, "ภาษาทางการใช้ 'I will be unable to attend...'"],
+    ["In formal email writing, which complimentary closing is most appropriate for a hiring manager?", ["Yours sincerely / Sincerely,", "Cheers mate,", "Later alligator,", "Warm hugs,"], 0, "คำลงท้ายสุภาพทางการ: Yours sincerely / Sincerely"],
+    ["What is the primary objective of sending a thank-you email within 24 hours of an interview?", ["To reiterate your enthusiasm for the position and thank the interviewer for their time and consideration.", "To demand an immediate salary negotiation before receiving an offer.", "To ask the interviewer for their personal home telephone number.", "To complain about difficult interview questions."], 0, "เพื่อแสดงความขอบคุณ ย้ำความสนใจในตำแหน่ง และสร้างความประทับใจ"]
+  ];
+
+  convoPool.forEach((item, i) => {
+    qList.push({
+      num: i + 61,
+      part: "Part 3: Conversation & Expressions",
+      pillClass: "pill-convo",
+      passage: null,
+      question: item[0].replace(/
+/g, '<br>'),
+      options: item[1],
+      correct: item[2],
+      explanation: item[3]
+    });
+  });
+
+  // Part 4: Reading Comprehension (76-90)
+  // Seen 1 (76-80)
+  const seen1Questions = [
+    ["What is the primary target group for the IT Recruitment Officer position?", ["Recent graduates", "Senior executives with 20 years experience", "Part-time high school interns", "Retired consultants"], 0, "ระบุชัดเจนในประกาศ: 'We are looking for recent graduates...'"],
+    ["Where is the designated operational base for this recruitment role?", ["Dubai", "London", "Tokyo", "Singapore"], 0, "ระบุในประกาศ: 'This post is based in Dubai.'"],
+    ["Which of the following is explicitly listed as a primary job duty?", ["Liaising with recruiters to create job descriptions", "Designing high-rise structural foundations", "Performing electrical wiring audits", "Operating warehouse freight forklifts"], 0, "หน้าที่หลัก: 'liaising with recruiters to create job descriptions'"],
+    ["How can successful recruitment officers earn additional income on top of their base salary?", ["Through commission earnings", "Through overtime pay only", "Through mandatory company stock grants", "Through monthly travel bonuses"], 0, "ระบุค่าตอบแทน: 'Competitive basic salary plus commission'"],
+    ["Into what senior corporate roles can motivated Recruitment Officers advance?", ["Account Managers and Account Directors", "Chief Civil Engineering Consultants", "Logistics Operations Supervisors", "Branch Financial Controllers"], 0, "ระบุโอกาสก้าวหน้า: 'train to become Account Managers and Account Directors'"]
+  ];
+
+  seen1Questions.forEach((item, i) => {
+    qList.push({
+      num: i + 76,
+      part: "Part 4: Seen Passage 1 (Job Ad)",
+      pillClass: "pill-reading",
+      passage: seenPassage1HTML,
+      question: item[0],
+      options: item[1],
+      correct: item[2],
+      explanation: item[3]
+    });
+  });
+
+  // Seen 2 (81-85)
+  const seen2Questions = [
+    ["What role is Susan Nelson actively applying for in this communication?", ["Digital Marketing Executive", "Social Media Marketing Assistant", "Retail Store Cashier", "Chief Executive Officer"], 0, "Susan ระบุชัดเจน: 'application for a Digital Marketing Executive'"],
+    ["What is Susan Nelson's current employment role as stated in the email?", ["Social Media Marketing Assistant", "Digital Marketing Executive", "Graphic Design Supervisor", "Public Relations Director"], 0, "Susan กล่าวว่า: 'My name is Susan Nelson and I'm a Social Media Marketing Assistant.'"],
+    ["For how long has Susan held her current position?", ["Two years", "Six months", "Four years", "Ten years"], 0, "ระบุ: 'I have had this job for the past two years...'"],
+    ["What specific business sector does Susan have extensive experience in?", ["The retail industry", "Heavy civil engineering", "Pharmaceutical research", "Aerospace defense"], 0, "ระบุ: 'I have always worked in the retail industry...'"],
+    ["What essential job application document is attached to Susan's email?", ["Her CV (Curriculum Vitae)", "Her bank loan guarantee", "Her high school diploma certificate", "A written letter of resignation"], 0, "ระบุตอนท้าย: 'Please find attached my CV.'"]
+  ];
+
+  seen2Questions.forEach((item, i) => {
+    qList.push({
+      num: i + 81,
+      part: "Part 4: Seen Passage 2 (Covering Email)",
+      pillClass: "pill-reading",
+      passage: seenPassage2HTML,
+      question: item[0],
+      options: item[1],
+      correct: item[2],
+      explanation: item[3]
+    });
+  });
+
+  // Unseen (86-90)
+  const curUnseen = unseenPassages[setIdx];
+  const unseenPassageHTML = `
+  <div class="passage-box">
+    <h4>${curUnseen.title}</h4>
+    <p>${curUnseen.text}</p>
+  </div>`;
+
+  const unseenQuestionsPool = [
+    [
+      ["What is the primary role of Applicant Tracking Systems (ATS) in modern hiring?", ["Scanning and parsing resumes for keywords and qualifications", "Conducting all face-to-face salary negotiations", "Managing daily office supply purchasing", "Filing corporate tax documents"], 0, "ATS ทำหน้าที่วิเคราะห์และสแกนคีย์เวิร์ดในเรซูเม่"],
+      ["How can candidates significantly boost their interview callback rates?", ["By tailoring resumes with relevant industry keywords and quantifiable results", "By submitting blank cover letters without details", "By including unverified personal claims", "By avoiding mention of academic qualifications"], 0, "ปรับแต่งเรซูเม่ให้ตรงกับคีย์เวิร์ดและระบุผลงานเชิงตัวเลข"],
+      ["The word 'quantifiable' in the passage refers to achievements that __________.", ["can be measured and proven with figures or data", "are kept secret from employers", "relate solely to athletic hobbies", "cannot be verified"], 0, "Quantifiable หมายถึง วัดผลเป็นตัวเลขหรือข้อมูลเชิงประจักษ์ได้"],
+      ["What qualities do human hiring managers still prioritize in final selection stages?", ["Interpersonal communication, emotional intelligence, and cultural fit", "Typing speed alone", "Knowledge of unrelated fields", "Physical height and weight"], 0, "มนุษย์ยังคงให้ความสำคัญกับการสื่อสาร ความฉลาดทางอารมณ์ และความเข้ากันได้กับทีม"],
+      ["What is the central theme of this reading passage?", ["The evolving impact of AI technology on resume screening and recruitment", "How to file legal complaints against employers", "The history of social media entertainment platforms", "Why university degrees are no longer issued"], 0, "ใจความสำคัญคือผลกระทบของระบบ AI ต่องานสรรหาและการคัดกรองเรซูเม่"]
+    ],
+    [
+      ["What are transferable skills defined as in the passage?", ["Core competencies applicable across diverse roles and organizations", "Skills that expire immediately after leaving university", "Physical stamina required for manual warehouse labor", "Financial knowledge limited only to banking"], 0, "ทักษะที่สามารถนำไปปรับใช้ข้ามสายงานหรือข้ามองค์กรได้"],
+      ["Which of the following is listed as a vital transferable skill?", ["Structured problem solving and cross-functional collaboration", "Typing without looking at a monitor", "Memorizing corporate telephone directories", "Avoiding meetings with colleagues"], 0, "การแก้ปัญหาอย่างมีระบบและการทำงานร่วมกับทีม"],
+      ["Why do engineers who develop both technical and interpersonal skills advance faster?", ["They are well-equipped for promotion into project management and leadership roles", "They are exempt from completing assigned company work", "They receive automatic wage increases without performance checks", "They no longer need to use computer software"], 0, "มีความพร้อมในการก้าวสู่ตำแหน่งบริหารและผู้นำโครงการ"],
+      ["The word 'premium' in the phrase 'place a premium on' means __________.", ["high value and importance", "monetary deduction", "insurance policy", "discount price"], 0, "Place a premium on แปลว่า ให้คุณค่าและความสำคัญสูงมาก"],
+      ["What is the author's primary purpose in this text?", ["To highlight why transferable skills are essential for engineering career advancement", "To discourage engineers from learning computer programming", "To advertise an executive MBA business program", "To explain how to repair electronic circuits"], 0, "เพื่อชี้ให้เห็นความสำคัญของ Soft skills ต่อความก้าวหน้าในสายงานวิศวกรรม"]
+    ],
+    [
+      ["Within what timeframe is it standard to send a post-interview thank-you email?", ["Within 24 hours of the interview", "After one full calendar month", "Exactly 5 minutes before the interview starts", "Never send any follow-up message"], 0, "ควรส่งอีเมลขอบคุณภายใน 24 ชั่วโมง"],
+      ["What should be included in an effective post-interview email?", ["Appreciation for their time, renewed enthusiasm, and reference to a specific interview topic", "A demand for higher compensation than advertised", "Complaints about traffic conditions near the office", "A list of demands regarding office equipment"], 0, "แสดงความขอบคุณ ตอกย้ำความมุ่งมั่น และอ้างอิงประเด็นที่คุยในห้องสัมภาษณ์"],
+      ["What is recommended if an employer surpasses their stated notification deadline without contact?", ["Send a polite status inquiry email to check on the hiring progress", "Call the interviewer's personal mobile late at night", "Show up unannounced at the CEO's private residence", "Assume you were hired and report to work immediately"], 0, "ส่งอีเมลติดตามสถานะอย่างสุภาพ"],
+      ["The word 'exemplary' in the passage is closest in meaning to __________.", ["model or outstanding", "careless and hasty", "unacceptable", "temporary"], 0, "Exemplary แปลว่า ที่เป็นแบบอย่างที่ดีเยี่ยม (Model / Outstanding)"],
+      ["What is the main topic of the passage?", ["Best professional practices for following up after a job interview", "How to write a standard resume objective", "Rules for taking university entrance examinations", "Guidelines for filing corporate taxes"], 0, "แนวปฏิบัติการติดตามผลหลังการสัมภาษณ์งานอย่างมืออาชีพ"]
+    ],
+    [
+      ["How do platforms like LinkedIn function in the modern job market?", ["As dynamic, interactive professional portfolios accessible to recruiters globally", "Exclusively as private entertainment video apps", "As mandatory government taxation systems", "As confidential document archives hidden from employers"], 0, "เป็นพอร์ตโฟลิโอประวัติการทำงานแบบอินเทอร์แอคทีฟออนไลน์"],
+      ["Which element is recommended for an optimized professional profile?", ["An engaging headline, professional photo, and quantifiable project highlights", "Casual pictures from vacations without captions", "A blank work experience section to maintain mystery", "Complaints about past employers and colleagues"], 0, "หัวข้อที่น่าสนใจ รูปถ่ายทางการ และผลงานโครงการที่เป็นรูปธรรม"],
+      ["What is a direct benefit of active professional participation on digital platforms?", ["Higher visibility and opportunities for unadvertised job recruitment", "Guaranteed automatic salary payments without working", "Exemption from paying university tuition fees", "Free travel tickets to overseas destinations"], 0, "เพิ่มการมองเห็นและโอกาสได้รับการติดต่อเสนอตำแหน่งงาน"],
+      ["The word 'decisive' in the passage most closely means __________.", ["crucial and influential", "unimportant and minor", "slow and delayed", "hesitant"], 0, "Decisive แปลว่า ที่มีผลชี้ขาดหรือมีความสำคัญยิ่ง (Crucial)"],
+      ["What is the main purpose of this passage?", ["To emphasize the strategic importance of cultivating a strong digital professional brand", "To explain how to create computer animation software", "To review the history of print newspapers", "To teach interviewers how to conduct meetings"], 0, "เน้นย้ำความสำคัญของการสร้างแบรนด์โปรไฟล์มืออาชีพบนออนไลน์"]
+    ],
+    [
+      ["Why do corporate recruiters actively participate in university job fairs?", ["To recruit high-potential emerging talent and prospective graduates", "To sell retail consumer goods to students", "To inspect university classroom architecture", "To provide free vacation packages"], 0, "เพื่อสรรหาและคัดเลือกนิสิตนักศึกษาจบใหม่ที่มีศักยภาพสูง"],
+      ["What preparation should students undertake before attending a job fair?", ["Research attending companies, dress professionally, and bring tailored resumes", "Wear casual sportswear and bring no documents", "Arrive after the event has officially closed", "Avoid talking to any corporate representatives"], 0, "ค้นหาข้อมูลบริษัท แต่งกายสุภาพ และเตรียมเรซูเม่ฉบับปรับแต่ง"],
+      ["What is a '30-second elevator pitch' in recruitment terms?", ["A concise, powerful summary of one's skills, background, and career goals", "A complaint about university cafeteria food", "An advertisement for building maintenance services", "A lengthy reading of an entire academic thesis"], 0, "การพูดสรุปทักษะและเป้าหมายตนเองอย่างกระชับภายใน 30 วินาที"],
+      ["The word 'impactful' in the passage means __________.", ["having a powerful effect", "weak and unnoticed", "confusing to listeners", "boring and repetitive"], 0, "Impactful หมายถึง มีพลัง สร้างผลกระทบเชิงบวกที่น่าจดจำ"],
+      ["What is the primary theme of the reading passage?", ["Strategies for maximizing career success at campus job fairs", "How to resign from a permanent corporate job", "Rules for grading university chemistry exams", "The financial cost of university textbooks"], 0, "กลยุทธ์การเข้าร่วมงาน Job Fair ในมหาวิทยาลัยให้ประสบความสำเร็จ"]
+    ]
+  ];
+
+  unseenQuestionsPool[setIdx].forEach((item, i) => {
+    qList.push({
+      num: i + 86,
+      part: "Part 4: Unseen Passage",
+      pillClass: "pill-reading",
+      passage: unseenPassageHTML,
+      question: item[0],
+      options: item[1],
+      correct: item[2],
+      explanation: item[3]
+    });
+  });
+
+  return qList;
+}
+
+// State Management
+let currentSetIndex = 0;
+let currentQuestionIndex = 0;
+let userAnswers = Array(5).fill(null).map(() => Array(90).fill(null));
+let isCheckedImmediate = false;
+let isExamSubmitted = Array(5).fill(false);
+let timerSeconds = 90 * 60;
+let timerInterval = null;
+
+let allSets = [
+  generateSet(0),
+  generateSet(1),
+  generateSet(2),
+  generateSet(3),
+  generateSet(4)
+];
+
+// Initialize
+function initApp() {
+  renderNumberGrid();
+  loadQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerSeconds = 90 * 60;
+  timerInterval = setInterval(() => {
+    if (timerSeconds > 0) {
+      timerSeconds--;
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      document.getElementById('timerDisplay').innerText = 
+        `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+  }, 1000);
+}
+
+function changeExamSet(setIdx) {
+  currentSetIndex = parseInt(setIdx);
+  currentQuestionIndex = 0;
+  isCheckedImmediate = false;
+  renderNumberGrid();
+  loadQuestion(0);
+  updateProgressBar();
+}
+
+function loadQuestion(qIdx) {
+  currentQuestionIndex = qIdx;
+  const qData = allSets[currentSetIndex][qIdx];
+  const userAns = userAnswers[currentSetIndex][qIdx];
+  const isSubmitted = isExamSubmitted[currentSetIndex];
+
+  document.getElementById('currentQNum').innerText = qData.num;
+  document.getElementById('partBadge').innerText = qData.part;
+  document.getElementById('partBadge').className = `part-pill ${qData.pillClass}`;
+  document.getElementById('questionText').innerHTML = `${qData.num}. ${qData.question}`;
+
+  // Passage
+  const passageDiv = document.getElementById('passageContainer');
+  if (qData.passage) {
+    passageDiv.innerHTML = qData.passage;
+    passageDiv.style.display = 'block';
+  } else {
+    passageDiv.style.display = 'none';
+  }
+
+  // Options
+  const optContainer = document.getElementById('optionsList');
+  optContainer.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  qData.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    
+    if (userAns === idx) {
+      btn.classList.add('selected');
+    }
+
+    if (isCheckedImmediate || isSubmitted) {
+      if (idx === qData.correct) {
+        btn.classList.add('correct');
+      } else if (userAns === idx && userAns !== qData.correct) {
+        btn.classList.add('incorrect');
+      }
+    }
+
+    btn.innerHTML = `
+      <span class="opt-letter">${letters[idx]}</span>
+      <span>${opt}</span>
+    `;
+
+    btn.onclick = () => selectOption(idx);
+    optContainer.appendChild(btn);
+  });
+
+  // Feedback box
+  const feedbackBox = document.getElementById('feedbackBox');
+  if (isCheckedImmediate || isSubmitted) {
+    if (userAns === qData.correct) {
+      feedbackBox.className = 'feedback-box correct';
+      feedbackBox.innerHTML = `<strong>✓ ถูกต้อง!</strong> ${qData.explanation}`;
+    } else {
+      feedbackBox.className = 'feedback-box incorrect';
+      feedbackBox.innerHTML = `<strong>✗ คำตอบที่ถูกต้องคือ (${letters[qData.correct]})</strong><br>${qData.explanation}`;
+    }
+  } else {
+    feedbackBox.style.display = 'none';
+  }
+
+  // Nav Buttons
+  document.getElementById('prevBtn').disabled = (qIdx === 0);
+  document.getElementById('nextBtn').innerText = (qIdx === 89) ? 'ดูข้อสุดท้าย' : 'ข้อถัดไป →';
+
+  updateActiveGridNumber();
+}
+
+function selectOption(optIdx) {
+  if (isExamSubmitted[currentSetIndex]) return;
+  userAnswers[currentSetIndex][currentQuestionIndex] = optIdx;
+  loadQuestion(currentQuestionIndex);
+  updateProgressBar();
+  renderNumberGrid();
+}
+
+function navigateQuestion(delta) {
+  const newIdx = currentQuestionIndex + delta;
+  if (newIdx >= 0 && newIdx < 90) {
+    loadQuestion(newIdx);
+  }
+}
+
+function toggleImmediateCheck() {
+  isCheckedImmediate = !isCheckedImmediate;
+  document.getElementById('checkAnswerBtn').innerText = isCheckedImmediate ? 'ซ่อนเฉลย' : 'เฉลยทันที';
+  loadQuestion(currentQuestionIndex);
+}
+
+function renderNumberGrid() {
+  const grid = document.getElementById('numberGrid');
+  grid.innerHTML = '';
+  const setAns = userAnswers[currentSetIndex];
+  const isSubmitted = isExamSubmitted[currentSetIndex];
+
+  for (let i = 0; i < 90; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'grid-num-btn';
+    btn.innerText = i + 1;
+
+    if (i === currentQuestionIndex) {
+      btn.classList.add('active');
+    }
+
+    if (isSubmitted) {
+      if (setAns[i] === allSets[currentSetIndex][i].correct) {
+        btn.classList.add('is-correct');
+      } else {
+        btn.classList.add('is-incorrect');
+      }
+    } else if (setAns[i] !== null) {
+      btn.classList.add('answered');
+    }
+
+    btn.onclick = () => loadQuestion(i);
+    grid.appendChild(btn);
+  }
+}
+
+function updateActiveGridNumber() {
+  const buttons = document.querySelectorAll('.grid-num-btn');
+  buttons.forEach((btn, idx) => {
+    btn.classList.toggle('active', idx === currentQuestionIndex);
+  });
+}
+
+function updateProgressBar() {
+  const answeredCount = userAnswers[currentSetIndex].filter(a => a !== null).length;
+  const pct = Math.round((answeredCount / 90) * 100);
+  document.getElementById('progressBar').style.width = `${pct}%`;
+  document.getElementById('progressText').innerText = `${answeredCount}/90 ทำแล้ว (${pct}%)`;
+}
+
+function submitExam() {
+  const answeredCount = userAnswers[currentSetIndex].filter(a => a !== null).length;
+  if (answeredCount < 90) {
+    const confirm = window.confirm(`คุณยังทำข้อสอบไม่ครบ (ทำไปแล้ว ${answeredCount}/90 ข้อ)
+ต้องการส่งข้อสอบและตรวจคะแนนเลยหรือไม่?`);
+    if (!confirm) return;
+  }
+
+  isExamSubmitted[currentSetIndex] = true;
+  isCheckedImmediate = true;
+
+  // Calculate Scores
+  let totalScore = 0;
+  let vocabScore = 0;
+  let grammarScore = 0;
+  let convoScore = 0;
+  let readingScore = 0;
+
+  const currentQuestions = allSets[currentSetIndex];
+  const setAns = userAnswers[currentSetIndex];
+
+  for (let i = 0; i < 90; i++) {
+    const isCorrect = (setAns[i] === currentQuestions[i].correct);
+    if (isCorrect) {
+      totalScore++;
+      if (i < 30) vocabScore++;
+      else if (i < 60) grammarScore++;
+      else if (i < 75) convoScore++;
+      else readingScore++;
+    }
+  }
+
+  // Display modal
+  document.getElementById('modalScoreText').innerText = `${totalScore} / 90`;
+  const pct = ((totalScore / 90) * 100).toFixed(1);
+  document.getElementById('modalPercent').innerText = `คิดเป็น ${pct}% (${totalScore >= 54 ? 'ผ่านเกณฑ์มาตรฐาน 🎉' : 'ควรฝึกฝนทบทวนเพิ่มเติม 💪'})`;
+  document.getElementById('scoreVocab').innerText = `${vocabScore} / 30`;
+  document.getElementById('scoreGrammar').innerText = `${grammarScore} / 30`;
+  document.getElementById('scoreConvo').innerText = `${convoScore} / 15`;
+  document.getElementById('scoreReading').innerText = `${readingScore} / 15`;
+
+  document.getElementById('scoreModal').style.display = 'flex';
+  renderNumberGrid();
+  loadQuestion(currentQuestionIndex);
+}
+
+function closeModalAndReview() {
+  document.getElementById('scoreModal').style.display = 'none';
+}
+
+function restartCurrentExam() {
+  userAnswers[currentSetIndex] = Array(90).fill(null);
+  isExamSubmitted[currentSetIndex] = false;
+  isCheckedImmediate = false;
+  document.getElementById('scoreModal').style.display = 'none';
+  renderNumberGrid();
+  loadQuestion(0);
+  updateProgressBar();
+  startTimer();
+}
+
+window.onload = initApp;
+</script>
+</body>
+</html>
